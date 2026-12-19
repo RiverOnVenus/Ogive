@@ -19,18 +19,11 @@ tar --owner=0 --group=0 --numeric-owner --mtime="@${SOURCE_DATE_EPOCH:-0}" \
 digest=$(sha256sum "$output/$archive" | cut -d ' ' -f1)
 printf '%s  %s\n' "$digest" "$archive" > "$output/$archive.sha256"
 
-url='file:///usr/share/doc/ogive/README.md'
-source="ogive-$version-\${CARCH}-linux.tar.gz"
-if [[ -n ${GITHUB_REPOSITORY:-} ]]; then
-    [[ $GITHUB_REPOSITORY =~ ^[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$ ]] || exit 1
-    url="https://github.com/$GITHUB_REPOSITORY"
-    source="$url/releases/download/v$version/$source"
-fi
-sed -e "s|@VERSION@|$version|g" -e "s|@DIGEST@|$digest|g" \
-    -e "s|@URL@|$url|g" -e "s|@SOURCE@|$source|g" \
-    packaging/ogive-bin/PKGBUILD.in > "$output/ogive-bin/PKGBUILD"
+pkgdir_src="$PWD/packaging/ogive-bin"
+pkgbuild="$pkgdir_src/PKGBUILD"
+sed -i -E "s/^pkgver=.*/pkgver=$version/; s/^sha256sums=.*/sha256sums=('$digest')/" "$pkgbuild"
 (
-    cd "$output/ogive-bin"
+    cd "$pkgdir_src"
     if command -v makepkg >/dev/null; then
         makepkg --printsrcinfo > .SRCINFO
     else
@@ -46,6 +39,11 @@ sed -e "s|@VERSION@|$version|g" -e "s|@DIGEST@|$digest|g" \
             printf "\npkgname = %s\n" "$pkgname"
         ' > .SRCINFO
     fi
+)
+mkdir -p "$output/ogive-bin"
+cp "$pkgbuild" "$pkgdir_src/.SRCINFO" "$output/ogive-bin/"
+(
+    cd "$output/ogive-bin"
     tar -czf "$output/ogive-bin-$version-aur.tar.gz" PKGBUILD .SRCINFO
 )
 printf 'Release files in %s\n' "$output"

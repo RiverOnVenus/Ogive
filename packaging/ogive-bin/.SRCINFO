@@ -1,0 +1,18 @@
+pkgbase = ogive-bin
+	pkgdesc = Read-only Arch Linux dependency graph, disk attribution and removal simulator
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/RiverOnVenus/Ogive
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = libgcc
+	optdepends = xdg-utils: open the browser with ogive serve --open
+	provides = ogive=0.1.0
+	conflicts = ogive
+	options = !strip
+	options = !debug
+	source = https://github.com/RiverOnVenus/Ogive/releases/download/v0.1.0/ogive-0.1.0-x86_64-linux.tar.gz
+	sha256sums = fcd6c014244252121b888b778f70c74bbab3001a717aaebc149ef83f6e408936
+
+pkgname = ogive-bin

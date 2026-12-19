@@ -42,7 +42,7 @@ The estimate sums installed package sizes. Review affected applications before c
 
 ## x86_64 distribution
 
-Run `bash scripts/package-release.sh` after installing the locked frontend dependencies. The script builds the embedded binary and writes a tarball, a SHA-256 checksum and `ogive-bin` metadata under `target/dist`. Verify and build the local Arch package without installing it.
+Run `bash scripts/package-release.sh` after installing the locked frontend dependencies. The script builds the embedded binary, updates the version and checksum in `packaging/ogive-bin/PKGBUILD`, and writes a tarball, a SHA-256 checksum and `ogive-bin` metadata under `target/dist`. Verify and build the local Arch package without installing it.
 
 ```bash
 cd target/dist
@@ -52,7 +52,7 @@ cd ogive-bin
 makepkg --clean
 ```
 
-On a GitHub tag matching `v` plus the Cargo version, CI runs the checks and creates a draft release. The `*-aur.tar.gz` archive contains `PKGBUILD` and `.SRCINFO` pointing to that release. Publish the binary archive before submitting the metadata to the AUR. Local builds without `GITHUB_REPOSITORY` use the tarball beside `PKGBUILD` and the installed README as the project URL.
+The formal `PKGBUILD` and `.SRCINFO` live in `packaging/ogive-bin`. On a GitHub tag matching `v` plus the Cargo version, CI runs the checks and creates a draft release. The `*-aur.tar.gz` archive contains `PKGBUILD` and `.SRCINFO` pointing to that release. Publish the binary archive before submitting the metadata to the AUR.
 
 ## Key capabilities
 

@@ -42,7 +42,7 @@ cargo build --release --locked
 
 ## x86_64 分发
 
-安装锁定的前端依赖后运行 `bash scripts/package-release.sh`。脚本构建内嵌前端的二进制，并在 `target/dist` 下生成压缩包、SHA-256 校验文件与 `ogive-bin` 元数据。校验并构建本地 Arch 软件包，不进行安装。
+安装锁定的前端依赖后运行 `bash scripts/package-release.sh`。脚本构建内嵌前端的二进制，更新 `packaging/ogive-bin/PKGBUILD` 中的版本与校验和，并在 `target/dist` 下生成压缩包、SHA-256 校验文件与 `ogive-bin` 元数据。校验并构建本地 Arch 软件包，不进行安装。
 
 ```bash
 cd target/dist
@@ -52,7 +52,7 @@ cd ogive-bin
 makepkg --clean
 ```
 
-推送与 Cargo 版本对应的 `v` 开头标签时，CI 运行检查并创建草稿发布。`*-aur.tar.gz` 压缩包包含指向该发布的 `PKGBUILD` 与 `.SRCINFO`。请先发布二进制压缩包，再将元数据提交到 AUR。未设置 `GITHUB_REPOSITORY` 的本地构建使用 `PKGBUILD` 同目录的压缩包，并将已安装的 README 作为项目 URL。
+正式 `PKGBUILD` 与 `.SRCINFO` 位于 `packaging/ogive-bin`。推送与 Cargo 版本对应的 `v` 开头标签时，CI 运行检查并创建草稿发布。`*-aur.tar.gz` 压缩包包含指向该发布的 `PKGBUILD` 与 `.SRCINFO`。请先发布二进制压缩包，再将元数据提交到 AUR。
 
 ## 主要功能
 

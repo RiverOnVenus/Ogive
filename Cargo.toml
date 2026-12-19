@@ -14,7 +14,7 @@ glob = "0.3"
 lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "xz", "optimization"] }
 mime_guess = "2"
 rayon = "1"
-rust-embed = "8"
+rust-embed = { version = "8", features = ["deterministic-timestamps"] }
 ruzstd = "0.9"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
