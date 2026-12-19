@@ -1,0 +1,18 @@
+%NAME%
+bash-lite
+
+%VERSION%
+5.2-1
+
+%DESC%
+Shell provider
+
+%SIZE%
+2048
+
+%REASON%
+1
+
+%PROVIDES%
+virtual-sh=5.2
+sh

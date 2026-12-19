@@ -1,0 +1,20 @@
+pkgname=ogive-bin
+pkgver='@VERSION@'
+pkgrel=1
+pkgdesc='Read-only Arch Linux dependency graph, disk attribution and removal simulator'
+url='@URL@'
+arch=('x86_64')
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libgcc')
+optdepends=('xdg-utils: open the browser with ogive serve --open')
+provides=("ogive=$pkgver")
+conflicts=('ogive')
+options=('!strip' '!debug')
+source=("@SOURCE@")
+sha256sums=('@DIGEST@')
+
+package() {
+    install -Dm755 ogive "$pkgdir/usr/bin/ogive"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/ogive/README.md"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

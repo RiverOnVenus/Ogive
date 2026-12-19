@@ -1,0 +1,25 @@
+%NAME%
+app-a
+
+%VERSION%
+1.0-1
+
+%DESC%
+Sample explicit application </script>
+
+%SIZE%
+10240
+
+%INSTALLDATE%
+1739488712
+
+%GROUPS%
+desktop-apps
+
+%DEPENDS%
+lib-shared>=2.0
+virtual-sh>=5.0
+
+%OPTDEPENDS%
+opt-tool: enables extra features
+epoch-dep>=1:2.0: epoch optional dependency

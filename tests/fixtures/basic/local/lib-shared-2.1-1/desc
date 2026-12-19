@@ -1,0 +1,17 @@
+%NAME%
+lib-shared
+
+%VERSION%
+2.1-1
+
+%DESC%
+Shared runtime library
+
+%SIZE%
+4096
+
+%REASON%
+1
+
+%INSTALLDATE%
+1739488700

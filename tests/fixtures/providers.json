@@ -1,0 +1,8 @@
+[
+  {"version":"5.3","providers":[1,2],"targets":[1],"cascade":false,"bytes":2048},
+  {"version":"5.3","providers":[1,2],"targets":[1],"cascade":true,"bytes":2048},
+  {"version":"5.3","providers":[1,2],"targets":[1,2],"cascade":false,"bytes":0},
+  {"version":"5.3","providers":[1,2],"targets":[1,2],"cascade":true,"bytes":13312},
+  {"version":"4.9","providers":[1],"targets":[1],"cascade":false,"bytes":0},
+  {"version":"4.9","providers":[1],"targets":[1],"cascade":true,"bytes":12288}
+]
