@@ -1,5 +1,7 @@
 # Ogive
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 High-performance, read-only dependency graph, disk attribution, and removal simulator for Arch Linux (`pacman`).
 
 Ogive parses `/var/lib/pacman` directly in parallel with Rust, precomputes multi-metric size attributions and graph layouts on the backend, and renders thousands of packages smoothly in a WebGL frontend (`Sigma.js` v3 + `Graphology` + Preact) embedded into a single binary.
